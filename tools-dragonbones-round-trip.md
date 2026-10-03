@@ -1,0 +1,64 @@
+# DragonBones round trip
+
+The DragonBones bridge is an optional animation-authoring tool. Captivity Reloaded does not load the DragonBones runtime and `.capmod` files continue to contain normalized Captivity animation JSON.
+
+## Install DragonBones Pro
+
+The verified Windows installer is retained in the project author's tool bundle, outside the Unity project, at `../Tools/DragonBones/DragonBonesPro-v5.6.3.exe`. Its SHA-256 digest is `593053196DA93BBE9822E2923145F800AFEFEA3DA00E6E9E174FECE0AAF8C796`. A normal source clone may not contain this sibling `Tools` directory; obtain the authoring bundle from the project maintainer rather than downloading an executable from an unverified mirror. The [official DragonBones download page](https://dragonbones.github.io/en/download.html) remains the upstream reference, but this bridge is specifically verified against DragonBones Pro **5.6.3**.
+
+On Windows:
+
+1. Close DragonBones Pro if an older copy is running.
+2. Run `DragonBonesPro-v5.6.3.exe` and accept the normal Windows installation prompt.
+3. Leave the bundled Adobe AIR support enabled. The default editor path is `C:/Program Files/Egret/DragonBonesPro/DragonBonesPro.exe`.
+4. Launch DragonBones Pro and confirm that the displayed version is 5.6.3.
+5. Do not install a DragonBones Unity runtime or import a DragonBones `.unitypackage`; Captivity's Unity editor tools exchange JSON and PNG files with the standalone editor.
+
+Only the Windows 5.6.3 workflow is currently verified. For the Unity side of the bridge, follow [Install the authoring tools](tools-installing-authoring-tools) and then open the Captivity Reloaded project.
+
+DragonBones files are not imported into the Unity project, game, or `.capmod` runtime.
+
+Open **Captivity Reloaded > Modding > DragonBones Round Trip**. **Core/reference rig** contains presets for the Zombie, Death Hound, Fly, Maggot, Musca, and Gremlin families. A custom reference export needs an `enemyRigReference` JSON, a directory containing animations for one enemy, an output directory, and the rig's pixels-per-unit value.
+
+![Unity DragonBones Round Trip export window](assets/screenshots/unity-dragonbones-round-trip.png)
+
+Choose **Original enemy atlas** for a data-defined enemy. Select its `.enemy.json`, animation directory, and output directory. This mode reads the atlas directly, extracts every declared region with nearest-neighbor scaling, preserves the bone hierarchy and sorting order, and converts each normalized bottom-left pivot into the corresponding centered DragonBones display offset. It does not need a prefab or Unity-imported sprites.
+
+The **Create Original Enemy** wizard can perform this export automatically. Its projects are written outside the loose mod under `DragonBonesProjects/<pack-id>/<enemy-id>` so authoring files and enlarged working images are not included in the `.capmod`.
+
+The exporter creates:
+
+```text
+<enemy>_ske.json
+captivity-roundtrip.json
+images/
+  <display>.png
+```
+
+The skeleton uses DragonBones data version 5.5. It contains one armature and all animations found in the selected directory. Hermite curves are sampled at the exported frame rate so their visible motion survives the format conversion. Unity's upward Y axis and counter-clockwise rotation are converted to DragonBones coordinates. Animation-safe events appear as `cr.event.*` frame markers and particle triggers appear as `cr.vfx.*` markers.
+
+The default pixel preview scale is 4. Exported images are enlarged with nearest-neighbor sampling and all DragonBones coordinates use the same scale, keeping small pixel sprites clearer in DragonBones without changing their size after round-trip import. Unity's non-centered sprite pivots are baked into display offsets around a conventional centered DragonBones pivot. Import corrected exports into a new DragonBones project; an existing project may retain its previously imported resource transforms.
+
+For a paired interaction, enable **Add a paired enemy + player draft project** in the enemy wizard. It creates matching `paired-draft` enemy and player animation documents and a `<enemy>-paired_ske.json` whose `enemy-*` and `player-*` bones share one playhead. After editing and importing both sides, use the wizard's **Paired interaction** tab to connect the clips to a one- or two-phase finisher. The `enemy-only` subfolder retains the normal idle, move, and attack project.
+
+![A paired Captivity rig and animation timeline in DragonBones](assets/screenshots/dragonbones-paired-rig.png)
+
+Import `<enemy>_ske.json` and the PNG files from `images` into DragonBones. Keep bone and animation names intact. When exporting the edited armature, use DragonBones JSON data version **5.5** when available. The bridge accepts JSON skeleton data; do not select binary `.dbbin` output.
+
+For a generated original enemy, return to **Create Original Enemy > Import DragonBones**. Select the loose mod, edited skeleton JSON, and its `captivity-roundtrip.json` or `captivity-paired-roundtrip.json`. **Analyze Only** converts into a temporary directory and reports removed or renamed bones, missing clips, unknown timeline targets, invalid durations, unmapped clips, and lost layer metadata without changing the mod.
+
+**Validate, Back Up, and Import** matches converted animations to existing mod documents by content ID rather than filename. It applies them to a staged copy of the complete mod and runs normal `.capmod` validation before touching the source. If validation succeeds, originals are copied to `ModAuthoringBackups/<pack>/<armature>/<timestamp>` outside the loose mod and the validated files replace them. A failed live validation restores that backup automatically. The importer will not silently create or reconnect an unknown animation ID.
+
+Then open **Paired interaction** in the Original Enemy window. Discover the clips, choose one continuous pair or two named phases, set the struggle and outcome values, and select **Validate and Configure**. This adds the runtime `downedFinisher` module while preserving unrelated behavior. **Open Pair in Preview** hands the chosen enemy and player documents directly to the existing animation/VFX preview for alignment and effects review.
+
+The DragonBones bridge's lower-level import tab remains available for comparison-directory conversions. Use the original-enemy wizard's import mode when replacing real mod files.
+
+The importer currently round-trips bone position, rotation, and scale timelines. Captivity-only events, effect definitions, effect triggers, source metadata, warnings, and existing sprite/object tracks are preserved from the sidecar. DragonBones event markers are currently visual references; changing their time does not yet change the preserved Captivity event. Slot color, display-switch, and z-order edits are not imported in this first slice.
+
+The editor test suite includes a complete generated-original-enemy round trip. It exports enemy-only and paired projects, modifies a DragonBones transform, safely imports both paired documents, and verifies hierarchy, non-centered pivots, sprite ordering, all required animations, backup creation, and final `.capmod` validation. This is the regression gate for changes to either side of the bridge.
+
+Older `captivityLoongBonesRoundTrip` sidecars remain accepted. They do not need to be regenerated before import.
+
+After import, open **Player Animation Preview** to compare the result and use **VFX Timeline** to edit particle presentation.
+
+![Unity Animation Preview with playback and diagnostic controls](assets/screenshots/unity-animation-preview.png)

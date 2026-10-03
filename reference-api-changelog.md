@@ -1,0 +1,37 @@
+# Mod API changelog
+
+This page records changes to the public mod contract: JSON fields, content IDs, asset slots, packaging, validation behavior, and supported authoring workflows. Game changes that do not alter that contract do not belong here.
+
+## Current line: Mod API v1
+
+Mod API v1 is still being prepared for its first stable release. The schemas and runtime implementation are usable for development, but the [v1 release checklist](reference-v1-release-checklist) remains the authority on unfinished verification.
+
+### 2026-10-02: reference baseline
+
+- Published field-by-field pages generated from all 19 JSON Schemas.
+- Published a source-generated catalog of validation codes.
+- Published the complete Core asset-slot catalog, including conditional enemy semantic slots.
+- Documented implemented Android and WebGL storage, bundle, and download policies separately from hands-on release verification.
+- Synchronized the enemy `inputPattern` contract between runtime parsing and the public schema.
+
+These documentation changes do not increment `modApiVersion`; they describe the existing v1 implementation.
+
+## Versioning policy
+
+- Additive optional fields normally remain within the current API major version.
+- A changed default, removed field, renamed content type, incompatible ID rule, or changed required behavior requires an explicit migration entry.
+- Experimental fields can change before they are declared stable. Their stability is shown in the [field reference](reference-api-fields).
+- A pack's `modApiVersion` selects the contract expected by the game. It is not the same as the pack's own semantic `version`.
+
+## Entry format for future changes
+
+Each release entry must include:
+
+1. Release date, game version, and Mod API version.
+2. Added, changed, deprecated, and removed contracts.
+3. Whether old packs continue to load unchanged.
+4. Exact author action, with before-and-after JSON where a file must change.
+5. New or retired validation codes.
+6. A link to the corresponding [migration guide](reference-migration-guides).
+
+No later Mod API version is listed until it exists in the schemas and runtime. This avoids turning planned behavior into an accidental public promise.
