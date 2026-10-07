@@ -43,6 +43,8 @@ Regenerate it with `Tools/Documentation/Generate-ValidationCatalog.ps1`. Codes a
 | --- | --- | --- | --- |
 | `asset-slot.baseline` | Error | Asset slot requires a baseline asset:  | `Assets/Scripts/Modding/AssetSlotRegistry.cs` |
 | `asset-slot.duplicate` | Error | Asset slot is already registered:  | `Assets/Scripts/Modding/AssetSlotRegistry.cs` |
+| `asset-slot.enemy-animation-sprite` | Error | Core enemy animation sprite was not loaded for public slot  | `Assets/Scripts/Assembly-CSharp/CoreAssetSlotBinder.cs` |
+| `asset-slot.enemy-renderer` | Error | Core enemy renderer was not found for public slot  | `Assets/Scripts/Assembly-CSharp/CoreAssetSlotBinder.cs` |
 | `asset-slot.namespace` | Error | Asset slot and owner namespaces must match their defining pack:  | `Assets/Scripts/Modding/AssetSlotRegistry.cs` |
 | `asset-slot.null` | Error | Cannot register a null asset slot. | `Assets/Scripts/Modding/AssetSlotRegistry.cs` |
 
@@ -246,13 +248,16 @@ Regenerate it with `Tools/Documentation/Generate-ValidationCatalog.ps1`. Codes a
 | `dragonbones.import.duplicate` | Error | More than one converted animation targets  | `Assets/Editor/Modding/DragonBonesAnimationBridge.cs` |
 | `dragonbones.import.empty` | Error | No matching animations were converted from the edited armature. | `Assets/Editor/Modding/DragonBonesAnimationBridge.cs` |
 | `dragonbones.import.target` | Error | No existing mod animation has ID  | `Assets/Editor/Modding/DragonBonesAnimationBridge.cs` |
+| `dragonbones.interpolation-approximation` | Warning | DragonBones curve and tweenEasing values are not imported by runtime v1. Imported keys use the normalized animation interpolation rules and may not match the edited motion exactly. | `Assets/Editor/Modding/DragonBonesAnimationBridge.cs` |
 | `dragonbones.layer-metadata` | Warning | One or more display slots lost their Captivity sorting metadata. Animation motion can import, but keep layer changes in the enemy JSON or Unity VFX editor. | `Assets/Editor/Modding/DragonBonesAnimationBridge.cs` |
+| `dragonbones.rotation-direction` | Warning | DragonBones clockwise rotation directives are not preserved by runtime v1. Review rotations that cross 180 degrees after import. | `Assets/Editor/Modding/DragonBonesAnimationBridge.cs` |
 | `dragonbones.sidecar` | Error | The sidecar type is not supported. | `Assets/Editor/Modding/DragonBonesAnimationBridge.cs` |
 | `dragonbones.sidecar-data` | Error | The round-trip sidecar is missing its rig or source documents. | `Assets/Editor/Modding/DragonBonesAnimationBridge.cs` |
 | `dragonbones.sidecar-set` | Error | The round-trip sidecar is missing a rig set. | `Assets/Editor/Modding/DragonBonesAnimationBridge.cs` |
 | `dragonbones.slot-missing` | Warning | Bone has no display slot; motion imports but its sprite may be absent in DragonBones:  | `Assets/Editor/Modding/DragonBonesAnimationBridge.cs` |
 | `dragonbones.target-duplicate` | Error | The loose mod contains duplicate animation ID  | `Assets/Editor/Modding/DragonBonesAnimationBridge.cs` |
 | `dragonbones.timeline-bone` | Error | Animation  | `Assets/Editor/Modding/DragonBonesAnimationBridge.cs` |
+| `dragonbones.z-order-ignored` | Warning | DragonBones zOrder timelines are not imported by runtime v1. Keep draw-order changes in normalized sortingOrder tracks and review the paired preview. | `Assets/Editor/Modding/DragonBonesAnimationBridge.cs` |
 
 ## `enemy.*`
 
@@ -316,6 +321,20 @@ Regenerate it with `Tools/Documentation/Generate-ValidationCatalog.ps1`. Codes a
 | `enemy.behavior.finisher-animation` | Error | downedFinisher animation must be a semantic clip name. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
 | `enemy.behavior.finisher-draft` | Error | The starter finisher requires the DragonBones project and paired-player draft options. | `Assets/Editor/Modding/NewEnemyWizardWindow.cs` |
 | `enemy.behavior.finisher-original` | Error | downedFinisher is currently supported only by fully original enemies. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
+| `enemy.behavior.finisher-participant-animation` | Error | Participant animation must be a semantic clip name. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
+| `enemy.behavior.finisher-participant-animation-id` | Error | participantAnimations references an unknown participant:  | `Assets/Scripts/Modding/EnemyDefinition.cs` |
+| `enemy.behavior.finisher-participant-animation-missing` | Error | Participant  | `Assets/Scripts/Modding/ModLoaderBootstrap.cs` |
+| `enemy.behavior.finisher-participant-animation-name` | Error | Participant phase animations must be semantic clip names. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
+| `enemy.behavior.finisher-participant-approach` | Error | Participant approachRange cannot be smaller than joinRange. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
+| `enemy.behavior.finisher-participant-enemy` | Error | Each participant enemy must be an enemy content ID. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
+| `enemy.behavior.finisher-participant-facing` | Error | Participant facing must be preserve, left, or right. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
+| `enemy.behavior.finisher-participant-id` | Error | Participant IDs must be unique semantic names and cannot be 'owner'. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
+| `enemy.behavior.finisher-participant-missing` | Error | Finisher participant references an unavailable original enemy:  | `Assets/Scripts/Modding/ModLoaderBootstrap.cs` |
+| `enemy.behavior.finisher-participant-original` | Error | Finisher participants currently require an originalSkeletonAtlas enemy:  | `Assets/Scripts/Modding/ModLoaderBootstrap.cs` |
+| `enemy.behavior.finisher-participant-phases` | Error | phaseBoundary participants require a phased finisher. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
+| `enemy.behavior.finisher-participant-policy` | Error | Participant joinPolicy must be startOnly or phaseBoundary. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
+| `enemy.behavior.finisher-participant-required` | Error | Required participants must use joinPolicy startOnly. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
+| `enemy.behavior.finisher-participants` | Error | downedFinisher supports at most 3 secondary NPC participants. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
 | `enemy.behavior.finisher-phase-animation` | Error | Each finisher phase requires an enemy animation clip name. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
 | `enemy.behavior.finisher-phase-animation-missing` | Error | Finisher phase references an unknown enemy animation clip:  | `Assets/Scripts/Modding/EnemyDefinition.cs` |
 | `enemy.behavior.finisher-phase-duration` | Error | Each finisher phase durationSeconds must be 0.1..60. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
@@ -387,6 +406,7 @@ Regenerate it with `Tools/Documentation/Generate-ValidationCatalog.ps1`. Codes a
 | `enemy-animation.reference-effect` | Error | Effect trigger references an unknown effect:  | `Assets/Scripts/Modding/EnemyAnimationReferenceValidator.cs` |
 | `enemy-animation.reference-region` | Error | Sprite effect references a missing atlas region:  | `Assets/Scripts/Modding/EnemyAnimationReferenceValidator.cs` |
 | `enemy-animation.region-missing` | Error | Animation  | `Assets/Scripts/Modding/NormalizedEnemyAnimationDefinition.cs` |
+| `enemy-animation.sample-limit` | Warning | Animation  | `Assets/Scripts/Modding/NormalizedEnemyAnimationDefinition.cs` |
 | `enemy-animation.sprite-file` | Error | Animation sprite assets must be PNG files. | `Assets/Scripts/Modding/NormalizedEnemyAnimationDefinition.cs` |
 
 ## `integrity.*`
@@ -443,6 +463,7 @@ Regenerate it with `Tools/Documentation/Generate-ValidationCatalog.ps1`. Codes a
 | --- | --- | --- | --- |
 | `player-animation.duplicate-id` | Error | Duplicate player animation ID:  | `Assets/Scripts/Modding/NormalizedPlayerAnimationDefinition.cs` |
 | `player-animation.presentation-experimental` | Warning | Normalized sprite, color, sorting, and particle presentation is experimental and is now applied by the runtime finisher importer. | `Assets/Scripts/Modding/NormalizedPlayerAnimationDefinition.cs` |
+| `player-animation.sample-limit` | Warning | Animation  | `Assets/Scripts/Modding/NormalizedPlayerAnimationDefinition.cs` |
 
 ## `recovery.*`
 

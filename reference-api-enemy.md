@@ -331,6 +331,7 @@ Schema form: object.
 | `playerAnimation` | ref: `playerClip` | no |  |  |
 | `playerAnimationRef` | ref: `playerAnimationId` | no |  |  |
 | `phases` | array of ref: `finisherPhase` | no |  | min items: `2`; max items: `8` |
+| `participants` | array of ref: `finisherParticipant` | no |  | max items: `3` |
 | `successOutcome` | ref: `finisherOutcome` | no |  |  |
 | `failureOutcome` | ref: `finisherOutcome` | no |  |  |
 | `statuses` | ref: `finisherStatuses` | no |  |  |
@@ -378,6 +379,24 @@ Schema form: object.
 | `inputPower` | number | no |  | exclusive min: `0`; max: `10000` |
 | `inputPattern` | enum: `adaptive`, `alternate`, `rotate`, `tap` | no |  |  |
 | `decayPerSecond` | number | no |  | min: `0`; max: `10000` |
+| `participantAnimations` | object map of ref: `name` | no |  | max properties: `3` |
+
+## Definition: `finisherParticipant`
+
+Schema form: object.
+
+| Field | Type | Required | Stability | Constraints and meaning |
+| --- | --- | --- | --- | --- |
+| `id` | ref: `name` | yes |  |  |
+| `enemy` | ref: `enemyId` | yes |  |  |
+| `joinPolicy` | enum: `startOnly`, `phaseBoundary` | no |  |  |
+| `required` | boolean | no |  |  |
+| `joinRange` | number | no |  | min: `0.1`; max: `20` |
+| `approachRange` | number | no |  | min: `0.1`; max: `50` |
+| `offsetX` | number | no |  | min: `-20`; max: `20` |
+| `offsetY` | number | no |  | min: `-20`; max: `20` |
+| `facing` | enum: `preserve`, `left`, `right` | no |  |  |
+| `animation` | ref: `name` | no |  |  |
 
 ## Definition: `finisherOutcome`
 

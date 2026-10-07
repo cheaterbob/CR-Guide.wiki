@@ -6,6 +6,14 @@ This page records changes to the public mod contract: JSON fields, content IDs, 
 
 Mod API v1 is still being prepared for its first stable release. The schemas and runtime implementation are usable for development, but the [v1 release checklist](reference-v1-release-checklist) remains the authority on unfinished verification.
 
+### 2026-10-07: independent finisher participants
+
+- Added the optional `downedFinisher.participants` list for up to three independent secondary original-enemy instances.
+- Added `startOnly` and phase-boundary late-join policies, participant approach/join ranges, shared-frame offsets and facing.
+- Added per-phase `participantAnimations` mappings.
+- The runtime now reserves participants, lets eligible late enemies approach open slots, synchronizes entry at phase boundaries, and restores AI, attacks, physics, collisions, position, facing, animation, and sorting state when the interaction ends.
+- Existing finishers without `participants` retain their previous behavior; no pack migration is required.
+
 ### 2026-10-02: reference baseline
 
 - Published field-by-field pages generated from all 19 JSON Schemas.

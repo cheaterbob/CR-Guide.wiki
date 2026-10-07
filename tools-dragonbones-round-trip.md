@@ -22,6 +22,12 @@ Open **Captivity Reloaded > Modding > DragonBones Round Trip**. **Core/reference
 
 ![Unity DragonBones Round Trip export window](assets/screenshots/unity-dragonbones-round-trip.png)
 
+### Export every Core enemy
+
+Select **Export Every Core Enemy to DragonBones** in the round-trip window, or use **Captivity Reloaded > Modding > Export Every Core Enemy to DragonBones** directly. The command first refreshes the complete normalized animation set, then creates one DragonBones 5.5 project for every enemy in the Core animation catalog under `DragonBonesExports/core-enemies/<enemy-id>`.
+
+`DragonBonesExports/core-enemies/core-enemy-export-index.json` records every enemy, armature, skeleton, sidecar, animation count, and image count. The export stops with an error if a catalog enemy has no normalized rig or does not produce both its skeleton and round-trip sidecar, so a partial batch is never reported as complete.
+
 Choose **Original enemy atlas** for a data-defined enemy. Select its `.enemy.json`, animation directory, and output directory. This mode reads the atlas directly, extracts every declared region with nearest-neighbor scaling, preserves the bone hierarchy and sorting order, and converts each normalized bottom-left pivot into the corresponding centered DragonBones display offset. It does not need a prefab or Unity-imported sprites.
 
 The **Create Original Enemy** wizard can perform this export automatically. Its projects are written outside the loose mod under `DragonBonesProjects/<pack-id>/<enemy-id>` so authoring files and enlarged working images are not included in the `.capmod`.
@@ -45,11 +51,11 @@ For a paired interaction, enable **Add a paired enemy + player draft project** i
 
 Import `<enemy>_ske.json` and the PNG files from `images` into DragonBones. Keep bone and animation names intact. When exporting the edited armature, use DragonBones JSON data version **5.5** when available. The bridge accepts JSON skeleton data; do not select binary `.dbbin` output.
 
-For a generated original enemy, return to **Create Original Enemy > Import DragonBones**. Select the loose mod, edited skeleton JSON, and its `captivity-roundtrip.json` or `captivity-paired-roundtrip.json`. **Analyze Only** converts into a temporary directory and reports removed or renamed bones, missing clips, unknown timeline targets, invalid durations, unmapped clips, and lost layer metadata without changing the mod.
+For a generated original enemy, return to **Create Original Enemy > Import DragonBones**. Select the loose mod, edited skeleton JSON, and its `captivity-roundtrip.json` or `captivity-paired-roundtrip.json`. **Analyze Only** converts into a temporary directory and reports removed or renamed bones, missing clips, unknown timeline targets, invalid durations, unmapped clips, and lost layer metadata without changing the mod. It also warns when edited `curve`/`tweenEasing`, clockwise rotation directives, or `zOrder` timelines cannot be represented by runtime v1; review those warnings in the pair preview.
 
 **Validate, Back Up, and Import** matches converted animations to existing mod documents by content ID rather than filename. It applies them to a staged copy of the complete mod and runs normal `.capmod` validation before touching the source. If validation succeeds, originals are copied to `ModAuthoringBackups/<pack>/<armature>/<timestamp>` outside the loose mod and the validated files replace them. A failed live validation restores that backup automatically. The importer will not silently create or reconnect an unknown animation ID.
 
-Then open **Paired interaction** in the Original Enemy window. Discover the clips, choose one continuous pair or two named phases, set the struggle and outcome values, and select **Validate and Configure**. This adds the runtime `downedFinisher` module while preserving unrelated behavior. **Open Pair in Preview** hands the chosen enemy and player documents directly to the existing animation/VFX preview for alignment and effects review.
+Then open **Paired interaction** in the Original Enemy window. Discovering clips also loads the first two existing phases and their durations. Choose one continuous pair or two named phases, set the struggle and outcome values, and select **Validate and Configure**. Existing phases after phase 2 are preserved by default; replacing the complete phase list requires explicitly disabling preservation. This adds the runtime `downedFinisher` module while preserving unrelated behavior. **Open Pair in Preview** hands the chosen enemy and player documents directly to the existing animation/VFX preview for alignment and effects review.
 
 The DragonBones bridge's lower-level import tab remains available for comparison-directory conversions. Use the original-enemy wizard's import mode when replacing real mod files.
 

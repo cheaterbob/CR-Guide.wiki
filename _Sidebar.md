@@ -49,6 +49,7 @@
     * [Usable](reference-api-usable)
     * [Weapon](reference-api-weapon)
   * [Public asset-slot catalog](reference-asset-slots)
+  * [Core enemy asset slots](reference-enemy-asset-slots)
   * [Validation and errors](reference-validation)
   * [Validation/error-code catalog](reference-error-codes)
   * [Mod API changelog](reference-api-changelog)
