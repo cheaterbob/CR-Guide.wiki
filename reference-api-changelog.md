@@ -6,6 +6,15 @@ This page records changes to the public mod contract: JSON fields, content IDs, 
 
 Mod API v1 is still being prepared for its first stable release. The schemas and runtime implementation are usable for development, but the [v1 release checklist](reference-v1-release-checklist) remains the authority on unfinished verification.
 
+### 2026-10-08: authoring and activation additions
+
+- Added `ruleProfile.activation`; `selectable` remains the default, while `pack` applies the profile whenever its owning pack is loaded without adding a game-mode entry.
+- Added fully original `originalClothingAtlas` visuals with author-defined `piece/...` regions.
+- Added bounded `idleAmplitude` and `idleFrequency` settings to procedural clothing sway.
+- Added explicit `adaptive`, `alternate`, `rotate`, and `tap` finisher input patterns and device-appropriate prompts.
+- The Mods panel can now apply pending install, update, enable, disable, rollback, and uninstall changes by reloading the title scene.
+- Existing rule profiles, clothing, and finishers keep their previous defaults when these optional fields are omitted.
+
 ### 2026-10-08: cursed clothing and enemy attachment
 
 - Added bounded clothing `escapePowerMultiplier` and `bountyMultiplier` effects.

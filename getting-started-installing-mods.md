@@ -11,7 +11,7 @@ Mods/
     assets/
 ```
 
-You can also place a `.capmod` file directly in `Mods`. On the title screen, open **Mods > Local Files**, select the archive, and choose **Install**. The archive is validated and staged before the extracted mod is activated on the next restart. If that mod ID already has an installed folder, **Confirm Replace** keeps the old version for rollback; locally edited files are preserved separately. Successfully imported archives are moved to `.mod-imported` beside `Mods` so they are not offered again. A `.capmod` left loose in `Mods` is not loaded until you explicitly install it.
+You can also place a `.capmod` file directly in `Mods`. On the title screen, open **Mods > Local Files**, select the archive, and choose **Install**. The archive is validated and staged before the extracted mod is activated when you press **Apply Mods**. If that mod ID already has an installed folder, **Confirm Replace** keeps the old version for rollback; locally edited files are preserved separately. Successfully imported archives are moved to `.mod-imported` beside `Mods` so they are not offered again. A `.capmod` left loose in `Mods` is not loaded until you explicitly install it.
 
 Start the game and open **Mods** on the title screen. Green rows are loaded, red rows are disabled, and yellow rows are invalid or conflicting. Select a pack to see its description, preview images, dependencies, and any validation problem. If no preview images are supplied, the preview box remains blank. Closing the panel after a change reloads the title screen and activates the new mod set.
 
@@ -21,7 +21,7 @@ Select **Browse** to load the approved GitHub catalog. Search matches names, IDs
 
 ![The community catalog with search and filters, a selected preview, dependency status, and Install action](assets/screenshots/catalog-browser.png)
 
-Catalog installation resolves compatible required dependencies and displays the full download set before making changes. Every ZIP is downloaded and validated before the transaction is committed. New installs are enabled automatically and become active after restart. Updates keep the previous version for rollback. Uninstall keeps a recoverable copy that can be restored from the Mods screen.
+Catalog installation resolves compatible required dependencies and displays the full download set before making changes. Every ZIP is downloaded and validated before the transaction is committed. New installs are enabled automatically and become active after **Apply Mods** reloads the title scene. Updates keep the previous version for rollback. Uninstall keeps a recoverable copy that can be restored from the Mods screen.
 
 After restart, an enabled pack is green and exposes **Disable** and **Uninstall**. A disabled pack is red and exposes **Enable** while retaining its installed files and saved data.
 
@@ -29,7 +29,7 @@ After restart, an enabled pack is green and exposes **Disable** and **Uninstall*
 | --- | --- |
 | ![Simple Nerf Gun enabled and loaded](assets/screenshots/mod-installed.png) | ![Simple Nerf Gun installed but disabled](assets/screenshots/mod-disabled.png) |
 
-If an installed catalog pack has edited or untracked files, updating requires a second confirmation. The updater preserves a separate copy of those local files before replacing the active folder. Restart before trying to change the same pack again.
+If an installed catalog pack has edited or untracked files, updating requires a second confirmation. The updater preserves a separate copy of those local files before replacing the active folder. Apply pending changes before trying to change the same pack again.
 
 Do not nest the pack inside an extra folder. `Mods/example.my-mod/manifest.json` is valid; `Mods/example.my-mod/example.my-mod/manifest.json` is not.
 
