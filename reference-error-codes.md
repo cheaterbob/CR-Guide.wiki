@@ -110,7 +110,9 @@ Regenerate it with `Tools/Documentation/Generate-ValidationCatalog.ps1`. Codes a
 
 | Code | Severity | Message prefix | Source |
 | --- | --- | --- | --- |
+| `clothing.effects.bounty` | Error | bountyMultiplier must be between 0 and 3. | `Assets/Scripts/Modding/ClothingDefinition.cs` |
 | `clothing.effects.damage-taken` | Error | damageTakenMultiplier must be between 0.05 and 2. | `Assets/Scripts/Modding/ClothingDefinition.cs` |
+| `clothing.effects.escape-power` | Error | escapePowerMultiplier must be between 0.1 and 3. | `Assets/Scripts/Modding/ClothingDefinition.cs` |
 | `clothing.effects.stat` | Error | statModifiers contains an unsupported stat or value:  | `Assets/Scripts/Modding/ClothingDefinition.cs` |
 | `clothing.effects.stat-count` | Error | statModifiers supports at most 8 entries. | `Assets/Scripts/Modding/ClothingDefinition.cs` |
 | `clothing.extends-missing` | Error | Clothing extends unknown Core clothing:  | `Assets/Scripts/Modding/ModLoaderBootstrap.cs` |
@@ -359,6 +361,7 @@ Regenerate it with `Tools/Documentation/Generate-ValidationCatalog.ps1`. Codes a
 | `enemy.behavior.module` | Error | Behavior modules must have unique types. | `Assets/Editor/Modding/NewEnemyWizardWindow.cs, Assets/Scripts/Modding/EnemyDefinition.cs` |
 | `enemy.behavior.modules` | Error | At most 8 behavior modules are supported. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
 | `enemy.behavior.module-type` | Error | Unsupported behavior module:  | `Assets/Editor/Modding/NewEnemyWizardWindow.cs, Assets/Scripts/Modding/EnemyDefinition.cs` |
+| `enemy.behavior.on-hit-clothing-id` | Error | onHitEquipClothing clothing must be a clothing content ID. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
 | `enemy.behavior.spawn-on-death-count` | Error | Spawn-on-death count must be 1 through 32. | `Assets/Editor/Modding/NewEnemyWizardWindow.cs, Assets/Scripts/Modding/EnemyDefinition.cs` |
 | `enemy.behavior.spawn-on-death-enemy` | Error | Spawn-on-death requires a full enemy content ID. | `Assets/Editor/Modding/NewEnemyWizardWindow.cs, Assets/Scripts/Modding/EnemyDefinition.cs` |
 | `enemy.behavior.speed-pulse-overlap` | Error | Pulse duration must be shorter than its interval. | `Assets/Editor/Modding/NewEnemyWizardWindow.cs, Assets/Scripts/Modding/EnemyDefinition.cs` |
@@ -367,7 +370,9 @@ Regenerate it with `Tools/Documentation/Generate-ValidationCatalog.ps1`. Codes a
 | `enemy.drops.duplicate` | Error | Drop item IDs must be unique. | `Assets/Editor/Modding/NewEnemyWizardWindow.cs` |
 | `enemy.drops.item` | Error | Invalid drop item ID:  | `Assets/Editor/Modding/NewEnemyWizardWindow.cs, Assets/Scripts/Modding/EnemyDefinition.cs` |
 | `enemy.extends-missing` | Error | Enemy extends an unknown Core enemy:  | `Assets/Scripts/Modding/ModLoaderBootstrap.cs` |
+| `enemy.finisher-clothing-missing` | Error | Enemy finisher references unknown clothing:  | `Assets/Scripts/Modding/ModLoaderBootstrap.cs` |
 | `enemy.null` | Error | Enemy definition resolved to null. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
+| `enemy.on-hit-clothing-missing` | Error | Enemy references unknown on-hit clothing:  | `Assets/Scripts/Modding/ModLoaderBootstrap.cs` |
 | `enemy.player-animation-ref-missing` | Error | Unknown normalized player animation:  | `Assets/Scripts/Modding/ModLoaderBootstrap.cs` |
 | `enemy.spawn.original-inherit` | Error | Original enemies cannot inherit Core template spawners; reference their ID from a stage spawner instead. | `Assets/Scripts/Modding/EnemyDefinition.cs` |
 | `enemy.spawn-on-death-missing` | Error | Enemy references an unknown spawnOnDeath enemy:  | `Assets/Scripts/Modding/ModLoaderBootstrap.cs` |

@@ -287,6 +287,17 @@ Schema form: object.
 | `type` | const: `onHitRagdoll` | yes |  |  |
 | `durationSeconds` | number | yes |  | min: `0.05`; max: `30` |
 
+## Definition: `onHitEquipClothing`
+
+Schema form: object.
+
+| Field | Type | Required | Stability | Constraints and meaning |
+| --- | --- | --- | --- | --- |
+| `type` | const: `onHitEquipClothing` | yes |  |  |
+| `clothing` | ref: `clothingId` | yes |  |  |
+| `chance` | number | no |  | min: `0`; max: `1` |
+| `cooldownSeconds` | number | no |  | min: `0`; max: `600` |
+
 ## Definition: `spawnOnDeath`
 
 Schema form: object.
@@ -413,6 +424,7 @@ Constraints: min properties: `1`.
 | `healthRecovery` | number | no |  | min: `0`; max: `100000` |
 | `enemyStunSeconds` | number | no |  | min: `0`; max: `30` |
 | `playerRagdollSeconds` | number | no |  | min: `0`; max: `30` |
+| `equipClothing` | array of ref: `clothingId` | no |  | max items: `8`; unique items |
 
 ## Definition: `playerClip`
 
@@ -430,6 +442,16 @@ Schema form: object.
 Schema form: string.
 
 Constraints: pattern: `^[a-z0-9][a-z0-9._-]*:player-animation/[a-z0-9][a-z0-9._/-]*$`.
+
+| Field | Type | Required | Stability | Constraints and meaning |
+| --- | --- | --- | --- | --- |
+| _No named properties_ | | | | This definition is composed through references or conditional schemas. |
+
+## Definition: `clothingId`
+
+Schema form: string.
+
+Constraints: pattern: `^[a-z0-9][a-z0-9._-]*:clothing/[a-z0-9][a-z0-9._/-]*$`.
 
 | Field | Type | Required | Stability | Constraints and meaning |
 | --- | --- | --- | --- | --- |

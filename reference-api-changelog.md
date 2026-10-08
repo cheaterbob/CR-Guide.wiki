@@ -6,6 +6,15 @@ This page records changes to the public mod contract: JSON fields, content IDs, 
 
 Mod API v1 is still being prepared for its first stable release. The schemas and runtime implementation are usable for development, but the [v1 release checklist](reference-v1-release-checklist) remains the authority on unfinished verification.
 
+### 2026-10-08: cursed clothing and enemy attachment
+
+- Added bounded clothing `escapePowerMultiplier` and `bountyMultiplier` effects.
+- Applied escape modifiers to Core and modular finisher QTE input and bounty modifiers after rule-profile calculations.
+- Added the `onHitEquipClothing` enemy behavior module with chance and cooldown controls.
+- Added `equipClothing` lists to finisher success and failure outcomes.
+- Forced garments use normal compatibility replacement, are unlocked and persisted, and remain removable in the wardrobe.
+- Existing clothing and enemies retain their previous behavior when the new optional fields are omitted.
+
 ### 2026-10-07: independent finisher participants
 
 - Added the optional `downedFinisher.participants` list for up to three independent secondary original-enemy instances.

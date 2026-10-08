@@ -144,4 +144,6 @@ Schema form: object.
 | Field | Type | Required | Stability | Constraints and meaning |
 | --- | --- | --- | --- | --- |
 | `damageTakenMultiplier` | number | no |  | min: `0.05`; max: `2` |
+| `escapePowerMultiplier` | number | no |  | min: `0.1`; max: `3` |
+| `bountyMultiplier` | number | no |  | min: `0`; max: `3` |
 | `statModifiers` | object map of number | no |  | max properties: `8` |
