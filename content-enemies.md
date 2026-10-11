@@ -4,6 +4,16 @@
 
 Inherited enemies extend a stable Core enemy ID. They can currently override bounded statistics, inherited attacks, selected behavior modules, drop rules, animation speed, spawning behavior, and published rig sprites.
 
+Only use properties listed for their exact object in the [enemy API reference](reference-api-enemy). Enemy JSON is closed to unknown fields. In particular:
+
+- `spawn` currently contains `inheritTemplateSpawners` and optional `selectionWeight`; there is no `joinCoreSpawners` list.
+- Original enemies cannot join selected Core spawners through `spawn`; place their content ID in authored stage spawners.
+- Enemy attacks do not currently have `ragdollSeconds`. The property with that name belongs to supported Tiled interactions.
+- `animation` does not currently have `blendSeconds`.
+- A `downedFinisher` uses the documented top-level or per-phase `playerAnimation`/`playerAnimationRef`; it does not have `pairing` or `playerStruggleAnimationRef` fields.
+
+These names may be reasonable future feature requests, but adding them to a document before the schema and runtime implement them invalidates the pack.
+
 The Zombie I LibreSprite kit in `ModSDK/EnemyTemplates/Zombie1` builds a named-layer 128×128 atlas from the exact Core sprites. It inherits `core:enemy/zombie-1`, including the original rig, animation clips, colliders, and specialized prefab behavior.
 
 ## Fully original enemies (experimental)
@@ -175,6 +185,8 @@ Optional `successOutcome` and `failureOutcome` objects replace the legacy fixed 
 - `strengthDamage` removes its amount from the yellow strength bar.
 - `struggleDamage` removes its amount in points from current QTE progress and cannot lower it below zero.
 - `healthDamage` deals its amount as normal player health damage, including active difficulty, rule-profile, and clothing modifiers.
+
+This list is exhaustive. Do not use animation labels such as `hitReaction` as gameplay events. Author the reaction through bone/sprite tracks or a supported presentation effect instead.
 
 Events repeat on every cycle when `loop` is true. The example reproduces the main effects of a normal Zombie thrust at 0.4 seconds in each 0.8-second cycle; its `struggleDamage` is 10 points out of the configured 100-point meter. At most 64 events are allowed and every event time must fall within the clip duration. Positive amounts are required. `pleasure` and `scaledPleasure` are capped at 100 per event, `libido` and `struggleDamage` at 10,000, and damage events at 100,000.
 
