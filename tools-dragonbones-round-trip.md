@@ -2,6 +2,9 @@
 
 The DragonBones bridge is an optional animation-authoring tool. Captivity Reloaded does not load the DragonBones runtime and `.capmod` files continue to contain normalized Captivity animation JSON.
 
+> [!WARNING]
+> **The PNGs in `DragonBonesExports/core-enemies` are enlarged authoring images, not ready-to-package retexture files.** The default export scale is **4×**. Keep that size only when using the DragonBones round-trip importer. For a simple `assetPatch`, export again with **Pixel preview scale = 1**, or resize the PNGs to **25% with nearest-neighbor/no interpolation** before packaging them. Putting a 4× DragonBones PNG directly in an `assetPatch` makes the replacement appear four times too large in the game.
+
 ## Install DragonBones Pro
 
 The verified Windows installer is retained in the project author's tool bundle, outside the Unity project, at `../Tools/DragonBones/DragonBonesPro-v5.6.3.exe`. Its SHA-256 digest is `593053196DA93BBE9822E2923145F800AFEFEA3DA00E6E9E174FECE0AAF8C796`. A normal source clone may not contain this sibling `Tools` directory; obtain the authoring bundle from the project maintainer rather than downloading an executable from an unverified mirror. The [official DragonBones download page](https://dragonbones.github.io/en/download.html) remains the upstream reference, but this bridge is specifically verified against DragonBones Pro **5.6.3**.
@@ -69,7 +72,9 @@ images/
 
 The skeleton uses DragonBones data version 5.5. It contains one armature and all animations found in the selected directory. Hermite curves are sampled at the exported frame rate so their visible motion survives the format conversion. Unity's upward Y axis and counter-clockwise rotation are converted to DragonBones coordinates. Animation-safe events appear as `cr.event.*` frame markers and particle triggers appear as `cr.vfx.*` markers.
 
-The default pixel preview scale is 4. Exported images are enlarged with nearest-neighbor sampling and all DragonBones coordinates use the same scale, keeping small pixel sprites clearer in DragonBones without changing their size after round-trip import. Unity's non-centered sprite pivots are baked into display offsets around a conventional centered DragonBones pivot. Import corrected exports into a new DragonBones project; an existing project may retain its previously imported resource transforms.
+The default pixel preview scale is 4. Exported images are enlarged with nearest-neighbor sampling and all DragonBones coordinates use the same scale, keeping small pixel sprites clearer in DragonBones without changing their size **when they return through the DragonBones importer**. Unity's non-centered sprite pivots are baked into display offsets around a conventional centered DragonBones pivot. Import corrected exports into a new DragonBones project; an existing project may retain its previously imported resource transforms.
+
+For example, Jenny's Unity head uses an approximately 34×47-pixel sprite region. Its default DragonBones authoring PNG is 136×188 pixels: exactly 4× in both directions. The sidecar records `imageScale: 4` and raises the authoring pixels-per-unit from 32 to 128 so the importer can restore the intended game size. A plain `assetPatch` does not consume that DragonBones sidecar and therefore does not apply this correction.
 
 For a paired interaction, enable **Add a paired enemy + player draft project** in the enemy wizard. It creates matching `paired-draft` enemy and player animation documents and a `<enemy>-paired_ske.json` whose `enemy-*` and `player-*` bones share one playhead. After editing and importing both sides, use the wizard's **Paired interaction** tab to connect the clips to a one- or two-phase finisher. The `enemy-only` subfolder retains the normal idle, move, and attack project.
 

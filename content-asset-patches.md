@@ -2,6 +2,11 @@
 
 Use an `assetPatch` when the goal is to replace published PNG artwork without creating new gameplay content. A patch targets a stable content ID and maps its public slot names to pack-local PNG files. Mod API v1 does not expose Core audio through `assetPatch`; pack-local audio remains available on content types that explicitly declare audio fields.
 
+> [!CAUTION]
+> **Do not package the default 4× PNGs from `DragonBonesExports/core-enemies` as simple replacements.** Those images are enlarged for DragonBones and rely on the round-trip sidecar to restore their size. For a 1:1 retexture, use a **Pixel preview scale of 1** or resize a default export to **25% with nearest-neighbor/no interpolation**. Example: Jenny's 136×188 DragonBones head should be 34×47 for a normal `assetPatch`.
+
+Keep the replacement canvas at the baseline sprite-region size unless the artwork is deliberately supposed to occupy more space. Files under Unity's `Assets/Texture2D` may contain transparent padding around the actual sprite region, so their full texture dimensions are not always the dimensions an `assetPatch` should use.
+
 ## Minimal example
 
 ```json
